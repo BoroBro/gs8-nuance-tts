@@ -124,7 +124,7 @@ public final class PhraseComposer {
                 continue;
             }
             if (w.startsWith("снова") || w.startsWith("опять")) { add(out, "again"); continue; }
-            if (w.startsWith("плавн") || w.startsWith("слегка") || w.startsWith("немного")) { slightly = true; continue; }
+            if (w.startsWith("плавн") || w.startsWith("слегка") || w.startsWith("немного") || w.startsWith("сдай")) { slightly = true; continue; }
             if (w.startsWith("резк") || w.startsWith("круто")) { sharp = true; continue; }
             if (w.startsWith("держи")) { keep = true; continue; }
             if (w.startsWith("скрыт")) { hidden = true; continue; }

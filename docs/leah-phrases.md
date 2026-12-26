@@ -10,3 +10,12 @@
 Манёвры: turn_left turn_right turn_slightly_left turn_slightly_right sharp_left sharp_right keep_left keep_right uturn_ahead turn_around turn_first_left turn_first_right turn_second_left turn_second_right turn_third_left turn_third_right go_straight_on enter_roundabout.
 Съезды и дороги: take_1_exit..take_8_exit take_next_exit exit_ahead exit_at exit_left_ahead exit_right_ahead take_highway leave_highway take_ferry toll_charge reached_destination.
 Предупреждения: speed_legal_limit_warning please_reduce_less_than reduce_speed attention approach_fixed_radar approaching_controlled_speed_zone entering_controlled_speed_zone hidden_camera hidden_radar_zone checkpoint_beep wdw_warning_beep exit_warning_beep custom_poi_alert_sound custom_poi_rr_crossing custom_poi_shutter custom_poi_turkey_call gps_on gps_off.
+
+## Как звучат (прослушано на ГУ 2026-12-26, канал GIS)
+- Числа 1–1000, meters, kilometers, after, then: нормально.
+- attention («Внимание») и reduce_speed («Снизьте скорость»): звучат.
+- turn_left: «Поверните налево» целой фразой.
+- turn_slightly_left/right: «Сдайте влево / вправо» (не «плавно»).
+- sharp_left/right: «Крутой поворот».
+- uturn_ahead («Впереди разворот») и turn_around («Развернитесь») звучат по-разному.
+- speed_legal_limit_warning (0,12 с): не слышен.
