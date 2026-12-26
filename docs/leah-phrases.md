@@ -19,3 +19,4 @@
 - sharp_left/right: «Крутой поворот».
 - uturn_ahead («Впереди разворот») и turn_around («Развернитесь») звучат по-разному.
 - speed_legal_limit_warning (0,12 с): не слышен.
+- Съезды (со слов Alex, прослушано): take_8_exit «Выезжайте на 8-м съезде», take_next_exit «Выезжайте на ближайшем съезде», exit_ahead «Впереди выезд», exit_left_ahead «Впереди съезжайте налево», exit_right_ahead «Впереди съезжайте направо», exit_at «Съезд», until_next_exit «До ближайшего съезда», until_second_exit «До второго съезда», until_thrid_exit «До третьего съезда», take_highway «Въезжайте на автостраду».

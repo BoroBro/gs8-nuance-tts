@@ -58,6 +58,14 @@ public class CoverageTest {
         assertEquals(Arrays.asList("sharp_right"), c.compose("Крутой поворот направо"));
     }
 
+    @Test public void heardExits() throws Exception {
+        PhraseComposer c = new PhraseComposer(names());
+        assertEquals(Arrays.asList("exit_left_ahead"), c.compose("Впереди съезжайте налево"));
+        assertEquals(Arrays.asList("exit_right_ahead"), c.compose("Впереди съезжайте направо"));
+        assertEquals(Arrays.asList("take_highway"), c.compose("Въезжайте на автостраду"));
+        assertEquals(Arrays.asList("take_8_exit"), c.compose("Выезжайте на 8-м съезде"));
+    }
+
     @Test public void speedLimitPhrases() throws Exception {
         PhraseComposer c = new PhraseComposer(names());
         assertEquals(Arrays.asList("speed_legal_limit_warning", "60_kph"), c.compose("Превышение лимита 60"));

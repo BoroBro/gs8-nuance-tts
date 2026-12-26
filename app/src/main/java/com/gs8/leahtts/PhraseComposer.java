@@ -71,11 +71,11 @@ public final class PhraseComposer {
 
     public List<String> compose(String text) {
         List<String> out = new ArrayList<>();
-        String s = text.toLowerCase(Locale.ROOT).replace('ё', 'е');
+        String s = text.toLowerCase(Locale.ROOT).replace('ё', 'е').replaceAll("(\\d+)-[а-я]+", "$1");
         String[] raw = s.replaceAll("([,.;:!?])(\\s|$)", " , ").split("\\s+");
         for (int i = 0; i < raw.length; i++)
             for (String[] nw : NUM_WORDS) if (raw[i].equals(nw[0])) raw[i] = nw[1];
-        boolean slightly = false, sharp = false, keep = false, until = false, hidden = false, speedNext = false;
+        boolean slightly = false, sharp = false, keep = false, until = false, hidden = false, speedNext = false, exitDir = false;
         int nth = 0;
         for (int i = 0; i < raw.length; i++) {
             String w = raw[i];
@@ -140,6 +140,10 @@ public final class PhraseComposer {
                 if (!near(raw, i, 2, "съезд", "выезд")) { continue; }
                 continue; // учтено при обработке слова «съезд»
             }
+            if ((left || right) && exitDir) {
+                add(out, left ? "exit_left_ahead" : "exit_right_ahead");
+                exitDir = false; slightly = sharp = keep = false; continue;
+            }
             if (left || right) {
                 String d = left ? "left" : "right";
                 String pick;
@@ -177,8 +181,9 @@ public final class PhraseComposer {
                 else add(out, "take_next_exit");
                 continue;
             }
-            if (w.startsWith("покиньте") || (w.startsWith("съезжайте") && near(raw, i, 2, "трасс", "магистрал"))) { add(out, "leave_highway"); continue; }
-            if (w.startsWith("трасс") || w.startsWith("шоссе") || w.startsWith("магистрал")) {
+            if (w.startsWith("съезжайте") && !near(raw, i, 2, "трасс", "магистрал", "автостр")) { exitDir = true; continue; }
+            if (w.startsWith("покиньте") || (w.startsWith("съезжайте") && near(raw, i, 2, "трасс", "магистрал", "автостр"))) { add(out, "leave_highway"); continue; }
+            if (w.startsWith("трасс") || w.startsWith("шоссе") || w.startsWith("магистрал") || w.startsWith("автостр")) {
                 if (!near(raw, i, 2, "покиньте")) add(out, "take_highway");
                 continue;
             }
