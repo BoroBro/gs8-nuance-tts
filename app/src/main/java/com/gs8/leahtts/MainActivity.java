@@ -3,6 +3,7 @@ package com.gs8.leahtts;
 import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
@@ -33,8 +34,9 @@ public class MainActivity extends Activity {
         input = new EditText(this);
         input.setText("Через 300 метров, плавно направо");
         Button speak = new Button(this); speak.setText("Озвучить");
+        Button speakGis = new Button(this); speakGis.setText("Озвучить через канал навигации (GIS)");
         Button list = new Button(this); list.setText("Показать список фраз");
-        root.addView(status); root.addView(input); root.addView(speak); root.addView(list);
+        root.addView(status); root.addView(input); root.addView(speak); root.addView(speakGis); root.addView(list);
         setContentView(root);
 
         tts = new TextToSpeech(this, st -> {
@@ -44,7 +46,15 @@ public class MainActivity extends Activity {
         }, getPackageName());
 
         speak.setOnClickListener((View v) -> {
-            if (ttsReady) tts.speak(input.getText().toString(), TextToSpeech.QUEUE_FLUSH, null, "t1");
+            if (!ttsReady) return;
+            tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+            tts.speak(input.getText().toString(), TextToSpeech.QUEUE_FLUSH, null, "t1");
+        });
+        speakGis.setOnClickListener((View v) -> {
+            if (!ttsReady) return;
+            tts.setAudioAttributes(gisAttributes());
+            tts.speak(input.getText().toString(), TextToSpeech.QUEUE_FLUSH, null, "t2");
         });
         list.setOnClickListener((View v) -> {
             String e = ClipStore.get().ensureLoaded();
@@ -52,6 +62,19 @@ public class MainActivity extends Activity {
                     + ClipStore.get().names());
         });
         refresh();
+    }
+
+    /** Канал навигации ГУ, как у NavTBox: usage 17, content type 5 (на ГУ ползунок «навигация»). */
+    private static AudioAttributes gisAttributes() {
+        AudioAttributes a = new AudioAttributes.Builder().setUsage(17)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
+        try {
+            java.lang.reflect.Field f = AudioAttributes.class.getDeclaredField("mUsage");
+            f.setAccessible(true); f.setInt(a, 17);
+            f = AudioAttributes.class.getDeclaredField("mContentType");
+            f.setAccessible(true); f.setInt(a, 5);
+        } catch (Throwable ignore) {}
+        return a;
     }
 
     private void refresh() {
