@@ -52,6 +52,14 @@ public class CoverageTest {
             {"700", "семьсот"}, {"800", "восемьсот"}, {"900", "девятьсот"}, {"1000", "1000"},
     };
 
+    @Test public void speedLimitPhrases() throws Exception {
+        PhraseComposer c = new PhraseComposer(names());
+        assertEquals(Arrays.asList("speed_legal_limit_warning", "60_kph"), c.compose("Превышение лимита 60"));
+        assertEquals(Arrays.asList("speed_legal_limit_warning", "60_kph"), c.compose("превышение лимита 60 км/ч"));
+        assertEquals(Arrays.asList("reduce_speed", "60_kph"), c.compose("снизьте скорость 60"));
+        assertEquals(Arrays.asList("after", "300", "meters", "turn_right"), c.compose("Через 300 метров направо"));
+    }
+
     @Test public void everyPhraseIsReachable() throws Exception {
         Set<String> n = names();
         assertEquals(108, n.size());

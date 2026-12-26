@@ -75,7 +75,7 @@ public final class PhraseComposer {
         String[] raw = s.replaceAll("([,.;:!?])(\\s|$)", " , ").split("\\s+");
         for (int i = 0; i < raw.length; i++)
             for (String[] nw : NUM_WORDS) if (raw[i].equals(nw[0])) raw[i] = nw[1];
-        boolean slightly = false, sharp = false, keep = false, until = false, hidden = false;
+        boolean slightly = false, sharp = false, keep = false, until = false, hidden = false, speedNext = false;
         int nth = 0;
         for (int i = 0; i < raw.length; i++) {
             String w = raw[i];
@@ -86,7 +86,7 @@ public final class PhraseComposer {
                 double v = Double.parseDouble(w.replace(',', '.'));
                 String next = i + 1 < raw.length ? raw[i + 1] : "";
                 String next2 = i + 2 < raw.length ? raw[i + 2] : "";
-                boolean kph = next.startsWith("км/ч") || next.equals("kph") || (next.startsWith("километр") && next2.equals("в"));
+                boolean kph = speedNext || next.startsWith("км/ч") || next.equals("kph") || (next.startsWith("километр") && next2.equals("в"));
                 boolean mph = next.startsWith("миль/ч") || next.equals("mph") || (next.startsWith("мил") && next2.equals("в"));
                 boolean km = !kph && (next.startsWith("км") || next.startsWith("километр"));
                 boolean mi = !mph && next.startsWith("мил");
@@ -95,8 +95,11 @@ public final class PhraseComposer {
                 if (kph || mph) {
                     int x = nearestOfSuffix((int) Math.round(v), kph ? "_kph" : "_mph");
                     if (x > 0) add(out, x + (kph ? "_kph" : "_mph"));
-                    i++;
-                    if (next2.equals("в")) i += 2;
+                    boolean unit = next.startsWith("км/ч") || next.equals("kph") || next.startsWith("миль/ч") || next.equals("mph")
+                            || next.startsWith("километр") || next.startsWith("мил");
+                    if (unit) i++;
+                    if (unit && next2.equals("в")) i += 2;
+                    speedNext = false;
                 } else if (km && v == Math.rint(v) && v >= 1 && v <= 9) {
                     add(out, String.valueOf((int) v)); add(out, "kilometers"); i++;
                 } else if (mi || yd) {
@@ -189,7 +192,8 @@ public final class PhraseComposer {
                 add(out, near(raw, i, 3, "въезд", "въезжа") ? "entering_controlled_speed_zone" : "approaching_controlled_speed_zone");
                 continue;
             }
-            if (w.startsWith("превыш")) { add(out, "speed_legal_limit_warning"); continue; }
+            if (w.startsWith("превыш")) { add(out, "speed_legal_limit_warning"); speedNext = true; continue; }
+            if (w.startsWith("лимит") || w.startsWith("ограничение") || w.startsWith("скорост")) { speedNext = true; continue; }
             if (w.startsWith("менее") || w.startsWith("меньше")) { add(out, "please_reduce_less_than"); continue; }
             if (w.startsWith("снизьте") || w.startsWith("сбросьте")) { add(out, "reduce_speed"); continue; }
             if (w.startsWith("переезд")) { add(out, "custom_poi_rr_crossing"); continue; }

@@ -9,8 +9,8 @@ android {
         minSdk 28
         // targetSdk 28: на Android 9 ГУ нужен обычный доступ к /sdcard без scoped storage
         targetSdk 28
-        versionCode 3
-        versionName "0.3"
+        versionCode 4
+        versionName "0.4"
     }
 
     buildTypes {
