@@ -32,3 +32,4 @@ approaching_controlled_speed_zone (0,9 с): не распознан, вероя�
 - turn_first_left «На первом повороте поверните налево», turn_first_right «На первом повороте поверните направо».
 - approaching_controlled_speed_zone: сигнал «дзынь-дзынь-дзынь» (не речь).
 - Со слов Alex при быстром прогоне (номера в пакете могли сдвинуться, нужна перепроверка): №10 «звонок переезда» (custom_poi_alert_sound или custom_poi_rr_crossing), №12 «затвор камеры» (custom_poi_shutter).
+- Нумерация ручного пакета совпала (№12 затвор, №13 «петух кричит»): custom_poi_shutter «затвор камеры», custom_poi_turkey_call «кричит петух». №10 custom_poi_alert_sound со слов Alex «звонок переезда» (custom_poi_rr_crossing, №11, ещё не описан).
