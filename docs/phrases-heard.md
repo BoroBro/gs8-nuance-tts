@@ -33,3 +33,5 @@ approaching_controlled_speed_zone (0,9 с): не распознан, вероя�
 - approaching_controlled_speed_zone: сигнал «дзынь-дзынь-дзынь» (не речь).
 - Со слов Alex при быстром прогоне (номера в пакете могли сдвинуться, нужна перепроверка): №10 «звонок переезда» (custom_poi_alert_sound или custom_poi_rr_crossing), №12 «затвор камеры» (custom_poi_shutter).
 - Нумерация ручного пакета совпала (№12 затвор, №13 «петух кричит»): custom_poi_shutter «затвор камеры», custom_poi_turkey_call «кричит петух». №10 custom_poi_alert_sound со слов Alex «звонок переезда» (custom_poi_rr_crossing, №11, ещё не описан).
+- Повторное прослушивание бипов (Alex): speed_legal_limit_warning (щелчок) и checkpoint_beep: звука нет (слишком коротки, 0,12 и 0,21 с); exit_warning_beep, wdw_warning_beep, gps_on, gps_off: разные странные «трыньканья» (gps_off обратный к gps_on); custom_poi_rr_crossing: звонок переезда. custom_poi_alert_sound: описание Alex не уверен, перепроверить.
+- Для озвучки лимита надёжно можно использовать только речь: «Внимание!», «Снизьте скорость», «N километров в час»; щелчок и checkpoint не слышны.
