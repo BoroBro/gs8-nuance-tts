@@ -43,6 +43,15 @@ public class MainActivity extends Activity {
             ttsReady = st == TextToSpeech.SUCCESS;
             if (ttsReady) tts.setLanguage(new Locale("ru", "RU"));
             refresh();
+            // автозапуск из adb: am start ... --es text "..." [--ez gis true]
+            String t = getIntent().getStringExtra("text");
+            if (ttsReady && t != null) {
+                input.setText(t);
+                tts.setAudioAttributes(getIntent().getBooleanExtra("gis", true) ? gisAttributes()
+                        : new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "auto");
+            }
         }, getPackageName());
 
         speak.setOnClickListener((View v) -> {
