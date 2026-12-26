@@ -14,6 +14,7 @@ public class LeahTtsService extends TextToSpeechService {
     private static final String TAG = "LeahTts";
     private static final int GAP_MS = 120;     // между фразами
     private static final int PAUSE_MS = 250;   // на запятой
+    private static final int LEAD_MS = 350;    // тишина в начале: аудиопуть ГУ съедает первые ~0,2 с
 
     private volatile boolean stop;
 
@@ -61,6 +62,7 @@ public class LeahTtsService extends TextToSpeechService {
                         rate = p.sampleRate;
                         callback.start(rate, AudioFormat.ENCODING_PCM_16BIT, 1);
                         started = true;
+                        write(callback, new byte[rate * 2 * LEAD_MS / 1000]);
                     }
                     data = p.data;
                 }
