@@ -86,6 +86,7 @@ public final class PhraseComposer {
                 double v = Double.parseDouble(w.replace(',', '.'));
                 String next = i + 1 < raw.length ? raw[i + 1] : "";
                 String next2 = i + 2 < raw.length ? raw[i + 2] : "";
+                if (next.startsWith("съезд") || next.startsWith("выезд")) continue;   // номер съезда читает ветка «съезд»
                 boolean kph = speedNext || next.startsWith("км/ч") || next.equals("kph") || (next.startsWith("километр") && next2.equals("в"));
                 boolean mph = next.startsWith("миль/ч") || next.equals("mph") || (next.startsWith("мил") && next2.equals("в"));
                 boolean km = !kph && (next.startsWith("км") || next.startsWith("километр"));
