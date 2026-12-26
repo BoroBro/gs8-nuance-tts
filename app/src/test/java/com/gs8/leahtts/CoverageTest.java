@@ -39,10 +39,10 @@ public class CoverageTest {
             {"until_thrid_exit", "до третьего съезда"},
             {"take_highway", "выезжайте на трассу"}, {"leave_highway", "покиньте трассу"},
             {"take_ferry", "паром"}, {"toll_charge", "платная дорога"}, {"reached_destination", "вы прибыли"},
-            {"attention", "внимание"}, {"approach_fixed_radar", "радар"}, {"hidden_camera", "скрытая камера"},
+            {"attention", "внимание"}, {"approach_fixed_radar", "радар"}, 
             {"hidden_radar_zone", "скрытый радар"},
             {"approaching_controlled_speed_zone", "зона контроля скорости"},
-            {"entering_controlled_speed_zone", "въезд в зону контроля скорости"},
+            
             {"speed_legal_limit_warning", "превышение скорости"}, {"please_reduce_less_than", "менее"},
             {"reduce_speed", "снизьте скорость"}, {"custom_poi_rr_crossing", "железнодорожный переезд"},
             {"checkpoint_beep", "контрольная точка"}, {"gps_on", "gps включен"}, {"gps_off", "gps выключен"},
@@ -86,13 +86,13 @@ public class CoverageTest {
         }
         for (int k : new int[]{30, 40, 50, 60, 70, 80, 90}) {
             assertEquals(k + "_kph", c.compose(k + " км/ч").get(0));
-            if (k >= 20 && k <= 70 && n.contains(k + "_mph")) assertEquals(k + "_mph", c.compose(k + " миль/ч").get(0));
+            
         }
         for (int k : new int[]{100, 110, 120, 130}) assertEquals(k + "_kph", c.compose(k + " км/ч").get(0));
-        assertEquals("20_mph", c.compose("20 миль/ч").get(0));
+        assertTrue(c.compose("20 миль/ч").isEmpty());   // N_mph записаны по-английски, не используем
         // остальные имена (звуки и пр.) достижимы только как «@имя» или по имени без префикса
         List<String> rest = new ArrayList<>();
-        for (String x : n) if (!reached.contains(x) && !x.endsWith("_kph") && !x.endsWith("_mph")) rest.add(x);
+        for (String x : n) if (!reached.contains(x) && !x.endsWith("_kph") && !x.endsWith("_mph")) rest.add(x);   // включает hidden_camera, entering_controlled_speed_zone
         for (String x : rest) assertEquals(Collections.singletonList(x), c.compose("@" + x));
         System.out.println("только по имени: " + rest);
     }

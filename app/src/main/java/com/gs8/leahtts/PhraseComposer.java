@@ -32,8 +32,13 @@ public final class PhraseComposer {
         return (n - lo) <= (hi - n) ? lo : hi;
     }
 
+    /** Фразы пакета Leah, записанные не по-русски (по прослушиванию 2026-12-26): в русской озвучке не используются. */
+    public static boolean isForeign(String name) {
+        return name.equals("hidden_camera") || name.equals("entering_controlled_speed_zone") || name.endsWith("_mph");
+    }
+
     private void add(List<String> out, String name) {
-        if (names.contains(name)) out.add(name);
+        if (names.contains(name) && !isForeign(name)) out.add(name);
     }
 
     private static int ordinal(String w) {
@@ -192,10 +197,10 @@ public final class PhraseComposer {
             if (w.startsWith("платн") || w.startsWith("оплат")) { add(out, "toll_charge"); continue; }
             if (w.startsWith("прибы") || w.startsWith("прибуд") || w.startsWith("назначен")) { add(out, "reached_destination"); continue; }
             if (w.startsWith("внимание")) { add(out, "attention"); continue; }
-            if (w.startsWith("камер")) { add(out, hidden ? "hidden_camera" : "approach_fixed_radar"); hidden = false; continue; }
+            if (w.startsWith("камер")) { add(out, "approach_fixed_radar"); hidden = false; continue; }
             if (w.startsWith("радар")) { add(out, hidden ? "hidden_radar_zone" : "approach_fixed_radar"); hidden = false; continue; }
             if ((w.startsWith("контрол") && !w.startsWith("контрольн")) || w.startsWith("ограничен")) {
-                add(out, near(raw, i, 3, "въезд", "въезжа") ? "entering_controlled_speed_zone" : "approaching_controlled_speed_zone");
+                add(out, "approaching_controlled_speed_zone");
                 continue;
             }
             if (w.startsWith("превыш")) { add(out, "speed_legal_limit_warning"); speedNext = true; continue; }
