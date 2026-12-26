@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.gs8.leahtts'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.gs8.leahtts"
+        minSdk 28
+        // targetSdk 28: на Android 9 ГУ нужен обычный доступ к /sdcard без scoped storage
+        targetSdk 28
+        versionCode 1
+        versionName "0.1"
+    }
+
+    buildTypes {
+        release { minifyEnabled false }
+    }
+
+    lint { checkReleaseBuilds false; abortOnError false }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

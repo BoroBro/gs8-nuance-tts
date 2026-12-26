@@ -1,0 +1,6 @@
+build/
+.gradle/
+local.properties
+*.ogg
+*.bin
+*.apk
