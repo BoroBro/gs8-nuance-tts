@@ -27,3 +27,8 @@ approaching_controlled_speed_zone (0,9 с): не распознан, вероя�
 Звуки без речи: speed_legal_limit_warning (щелчок 0,12 с, не слышен), checkpoint_beep, exit_warning_beep, wdw_warning_beep, gps_on, gps_off, custom_poi_* (по имени).
 
 Вывод: словарь русский, кроме mph, hidden_camera и entering_controlled_speed_zone (чужие языки).
+
+## Уточнения ручного прослушивания (2026-12-26)
+- turn_first_left «На первом повороте поверните налево», turn_first_right «На первом повороте поверните направо».
+- approaching_controlled_speed_zone: сигнал «дзынь-дзынь-дзынь» (не речь).
+- Со слов Alex при быстром прогоне (номера в пакете могли сдвинуться, нужна перепроверка): №10 «звонок переезда» (custom_poi_alert_sound или custom_poi_rr_crossing), №12 «затвор камеры» (custom_poi_shutter).
